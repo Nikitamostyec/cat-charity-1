@@ -1,9 +1,8 @@
-from pydantic import BaseModel, Field, ConfigDict # noqa
-
-from pydantic.types import PositiveInt
-
 from datetime import datetime
 from typing import Optional
+
+from pydantic import BaseModel, Field, ConfigDict # noqa
+from pydantic.types import PositiveInt
 
 
 class DonationBase(BaseModel):
