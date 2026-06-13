@@ -1,5 +1,6 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
+
 from app.models.charity_project import CharityProject
 from app.models.donation import Donation
 
@@ -19,7 +20,7 @@ async def invest_funds(session: AsyncSession) -> None:
     )
     open_donations = list(donations_result.scalars().all())
 
-    i = j = 0
+    i = j = 0 # noqa
     while i < len(open_projects) and j < len(open_donations):
         project = open_projects[i]
         donation = open_donations[j]

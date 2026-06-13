@@ -74,7 +74,7 @@ async def update_project(
     if "full_amount" in update_dict:
         if update_dict["full_amount"] < project.invested_amount:
             raise HTTPException(
-                400, 
+                400,
                 "Новая требуемая сумма не может быть меньше уже собранной"
             )
 
