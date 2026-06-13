@@ -1,5 +1,7 @@
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
+
 from app.api.routes import charity_project, donation
 from app.core.db import engine, Base
 

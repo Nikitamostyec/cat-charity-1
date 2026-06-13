@@ -1,12 +1,15 @@
 from datetime import datetime
+
 from fastapi import APIRouter
 from sqlalchemy import select
+
 from app.api.deps import SessionDep
 from app.models.donation import Donation
 from app.schemas.donation import (DonationCreate,
                                   DonationCreateResponse,
                                   DonationDB)
 from app.services.investment import invest_funds
+
 
 router = APIRouter(prefix="/donation", tags=["Пожертвования"])
 

@@ -1,12 +1,15 @@
 from datetime import datetime
+
 from fastapi import APIRouter, HTTPException
 from sqlalchemy import select
+
 from app.api.deps import SessionDep
 from app.models.charity_project import CharityProject
 from app.schemas.charity_project import (CharityProjectCreate,
                                          CharityProjectUpdate,
                                          CharityProjectDB)
 from app.services.investment import invest_funds
+
 
 router = APIRouter(prefix="/charity_project", tags=["Проекты"])
 
