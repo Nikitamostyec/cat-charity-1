@@ -1,4 +1,5 @@
 from pydantic import BaseModel, Field, ConfigDict # noqa
+
 from pydantic.types import PositiveInt
 
 from datetime import datetime

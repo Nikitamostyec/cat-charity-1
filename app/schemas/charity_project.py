@@ -1,4 +1,5 @@
 from pydantic import BaseModel, Field, ConfigDict
+
 from pydantic.types import PositiveInt
 
 from datetime import datetime
