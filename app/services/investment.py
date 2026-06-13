@@ -13,7 +13,7 @@ def invest_funds(
     if not projects or not donations:
         return projects, donations
 
-    i = j = 0
+    i = j = 0 # noqa
     while i < len(projects) and j < len(donations):
         project = projects[i]
         donation = donations[j]

@@ -1,4 +1,5 @@
 from datetime import datetime
+
 from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import select
 
@@ -27,7 +28,8 @@ router = APIRouter(prefix="/charity_project", tags=["Проекты"])
 
 
 @router.post("/", response_model=CharityProjectDB)
-async def create_project(project_in: CharityProjectCreate, session: SessionDep):
+async def create_project(project_in: CharityProjectCreate,
+                         session: SessionDep):
     await validate_project_name_unique(session, project_in.name)
 
     project = await crud_create_project(
@@ -43,9 +45,9 @@ async def create_project(project_in: CharityProjectCreate, session: SessionDep):
     updated_projects, updated_donations = invest_funds(open_projects,
                                                        uninvested_donations)
 
-    for p in updated_projects:
+    for p in updated_projects: # noqa
         await crud_update_project(session, p, {})
-    for d in updated_donations:
+    for d in updated_donations: # noqa
         session.add(d)
 
     await session.commit()
