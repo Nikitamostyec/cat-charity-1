@@ -3,7 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 
 class CRUDBase:
-    def init(self, model):
+    def __init__(self, model):
         self.model = model
 
     async def get_by_id(self, session: AsyncSession, obj_id: int):
@@ -13,13 +13,15 @@ class CRUDBase:
         return result.scalars().first()
 
     async def get_all(self, session: AsyncSession):
+        """Получить все записи"""
         result = await session.execute(select(self.model))
         return list(result.scalars().all())
 
     async def get_uninvested(self, session: AsyncSession):
+        """Получить все не закрытые записи"""
         result = await session.execute(
             select(self.model)
-            .where(self.model.fully_invested.is_(False))
+            .where(self.model.fully_invested == False) # noqa
             .order_by(self.model.create_date)
         )
         return list(result.scalars().all())
