@@ -7,7 +7,7 @@ from app.models.donation import Donation
 async def get_uninvested_donations(session: AsyncSession):
     result = await session.execute(
         select(Donation)
-        .where(Donation.fully_invested == False) # noqa
+        .where(Donation.fully_invested == False)
         .order_by(Donation.create_date)
     )
     return list(result.scalars().all())
