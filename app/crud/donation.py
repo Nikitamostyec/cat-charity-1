@@ -29,7 +29,9 @@ async def create_donation(session: AsyncSession, donation_data: dict):
     return donation
 
 
-async def update_donation(session: AsyncSession, donation: Donation, update_data: dict):
+async def update_donation(session: AsyncSession,
+                          donation: Donation,
+                          update_data: dict):
     for field, value in update_data.items():
         setattr(donation, field, value)
     return donation
