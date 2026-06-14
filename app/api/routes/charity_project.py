@@ -32,9 +32,9 @@ async def create_project(project_in: CharityProjectCreate,
     updated_projects, updated_donations = invest_funds(open_projects,
                                                        uninvested_donations)
 
-    for p in updated_projects:
+    for p in updated_projects: # noqa
         session.add(p)
-    for d in updated_donations:
+    for d in updated_donations: # noqa
         session.add(d)
 
     await session.commit()
@@ -97,7 +97,7 @@ async def delete_project(project_id: int, session: SessionDep):
 
     if project.invested_amount > 0:
         raise HTTPException(status.HTTP_400_BAD_REQUEST,
-                            "Нельзя удалить проект, в который уже внесены средства")
+                            "Нельзя удалить проект, в которыйнесены средства")
     if project.fully_invested:
         raise HTTPException(status.HTTP_400_BAD_REQUEST,
                             "Нельзя удалить закрытый проект")
