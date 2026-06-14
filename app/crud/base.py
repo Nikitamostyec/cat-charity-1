@@ -19,7 +19,7 @@ class CRUDBase:
     async def get_uninvested(self, session: AsyncSession):
         result = await session.execute(
             select(self.model)
-            .where(self.model.fully_invested == False)
+            .where(self.model.fully_invested == False) # noqa
             .order_by(self.model.create_date)
         )
         return list(result.scalars().all())
